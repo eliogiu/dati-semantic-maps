@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title id="page-title">ISPRA - WHOW-MAPS</title>
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/yasgui/yasgui.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="overlay" class="d-none">
+    <div class="cv-spinner">
+      <span class="spinner"></span>
+    </div>
+  </div>
+
+  <header class="topbar px-3">
+    <a class="d-flex align-items-center text-decoration-none text-white w-100" href="../">
+      <img height="70" alt="ISPRA" src="img/logo-linked.png" class="me-3">
+      <span id="header-title" class="fs-4 fw-bold mx-auto text-center">LOADING...</span>
+    </a>
+  </header>
+
+  <div class="container-fluid py-3 text-center bg-light border-bottom">
+    <form id="filter-form" class="d-inline-flex flex-wrap gap-2 justify-content-center align-items-center">
+      <select id="select-year" class="form-select w-auto" aria-label="Select Year">
+        <option value="">Select Year:</option>
+      </select>
+
+      <select id="select-region" class="form-select w-auto" aria-label="Select Region">
+        <option value="">Select Region:</option>
+      </select>
+
+      <button type="submit" id="btn-run" class="btn btn-success d-inline-flex align-items-center gap-1" title="Run query">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M10.804 8 5 4.633v6.734zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696z"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <main>
+    <div id="yasqe" class="d-none"></div>
+    <div id="yasr"></div>
+  </main>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/yasgui/yasgui.min.js"></script>
+  <script src="core.js"></script>
+</body>
+</html>

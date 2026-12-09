@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title id="page-title">ISPRA - WHOW-MAPS</title>
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+  <header class="topbar px-3 mb-4">
+    <a class="d-flex align-items-center text-decoration-none text-white" href="./">
+      <img height="80" alt="ISPRA" src="img/logo-linked.png" class="me-3">
+      <span id="portal-title" class="h3 text-white fw-bold mb-0"></span>
+    </a>
+  </header>
+
+  <main class="container py-3" style="max-width: 820px;">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <p class="lead mb-0">
+          <strong>ISPRA WHOW-MAPS</strong> makes
+          <a href="https://www.w3.org/DesignIssues/LinkedData.html" target="_blank" rel="noopener">Linked Open Data</a>
+          accessible via interactive Web Maps.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="h5 fw-bold mb-3">Here you can find some examples:</h2>
+    <div id="maps-list" class="list-group shadow-sm"></div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const res = await fetch("catalog.json");
+      const data = await res.json();
+      if (data.title) {
+        document.getElementById("page-title").textContent = data.title;
+        document.getElementById("portal-title").textContent = data.title;
+      }
+
+      const list = document.getElementById("maps-list");
+      data.maps.forEach((m) => {
+        const a = document.createElement("a");
+        a.href = `${m.slug}/`;
+        a.className = "list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center";
+        a.innerHTML = `
+          <div class="fw-bold text-success">${m.title}</div>
+          <span class="badge bg-success rounded-pill">Open &rarr;</span>
+        `;
+        list.appendChild(a);
+      });
+    });
+  </script>
+</body>
+</html>
