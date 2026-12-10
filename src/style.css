@@ -35,3 +35,8 @@
     transform: rotate(360deg);
   }
 }
+
+.yasgui .autocompleteWrapper,
+.yasr_header {
+  display: none !important;
+}
