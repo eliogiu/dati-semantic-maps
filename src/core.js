@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   const yasqe = new Yasqe(document.getElementById("yasqe"), {
-    requestConfig: { endpoint: config.endpoint || "https://dati.isprambiente.it/sparql" },
+    requestConfig: { endpoint: (config.endpoint && config.endpoint.startsWith("/") ? window.location.origin + config.endpoint : (config.endpoint || window.location.origin + "/sparql")) },
     copyEndpointOnNewTab: false
   });
 

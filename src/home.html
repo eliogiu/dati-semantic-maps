@@ -1,57 +1,149 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title id="page-title">ISPRA - WHOW-MAPS</title>
-  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="style.css">
+  <title>ISPRA - WHOW-MAPS</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      background-color: #eeeeee;
+      color: #333333;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    .site-wrapper {
+      display: table;
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+    }
+    .site-wrapper-inner {
+      display: table-cell;
+      vertical-align: top;
+      padding-top: 20px;
+    }
+    .cover-container {
+      max-width: 780px;
+      margin-right: auto;
+      margin-left: auto;
+      padding: 0 20px;
+    }
+    .masthead-brand {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      text-align: left;
+      padding-left: 40px;
+    }
+    .masthead-brand a,
+    .masthead-brand a:hover,
+    .masthead-brand a:focus {
+      color: #00979c;
+      text-decoration: none;
+      font-weight: 400;
+    }
+    .inner.cover {
+      text-align: center;
+    }
+    .logo-banner {
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 15px;
+    }
+    .lead {
+      font-size: 20px;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+    .lead a,
+    .lead a:hover {
+      color: #00979c;
+      text-decoration: none;
+    }
+    .map-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto 14px auto;
+      text-align: center;
+    }
+    .map-list li {
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .map-list a,
+    .map-list a:hover,
+    .map-list a:focus {
+      color: #00979c;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .map-list a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
-<body class="bg-light">
+<body>
+  <div class="site-wrapper">
+    <div class="site-wrapper-inner">
+      <div class="cover-container">
 
-  <header class="topbar px-3 mb-4">
-    <a class="d-flex align-items-center text-decoration-none text-white" href="./">
-      <img height="80" alt="ISPRA" src="img/logo-linked.png" class="me-3">
-      <span id="portal-title" class="h3 text-white fw-bold mb-0"></span>
-    </a>
-  </header>
+        <div class="inner cover">
+          <div class="inner">
+            <h3 class="masthead-brand"><a href="#">ISPRA</a></h3>
+          </div>
+        </div>
 
-  <main class="container py-3" style="max-width: 820px;">
-    <div class="card shadow-sm mb-4">
-      <div class="card-body">
-        <p class="lead mb-0">
-          <strong>ISPRA WHOW-MAPS</strong> makes
-          <a href="https://www.w3.org/DesignIssues/LinkedData.html" target="_blank" rel="noopener">Linked Open Data</a>
-          accessible via interactive Web Maps.
-        </p>
+        <div class="inner cover" style="margin-top: 30px;">
+          <img class="logo-banner" src="img/grlc_logo_01.png" alt="ISPRA - SNPA">
+          <p class="lead">
+            <b>ISPRA WHOW-MAPS</b> gives all your
+            <a href="https://www.w3.org/DesignIssues/LinkedData.html" target="_blank" rel="noopener">Linked Data</a>
+            accessible via Web Maps Service.
+          </p>
+        </div>
+
+        <div class="inner cover">
+          <p class="lead"><b>Here you can find some examples:</b></p>
+        </div>
+
+        <div class="inner cover">
+          <ul id="maps-catalog" class="map-list">
+            <li>Loading maps...</li>
+          </ul>
+        </div>
+
       </div>
     </div>
-
-    <h2 class="h5 fw-bold mb-3">Here you can find some examples:</h2>
-    <div id="maps-list" class="list-group shadow-sm"></div>
-  </main>
+  </div>
 
   <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      const res = await fetch("catalog.json");
-      const data = await res.json();
-      if (data.title) {
-        document.getElementById("page-title").textContent = data.title;
-        document.getElementById("portal-title").textContent = data.title;
-      }
-
-      const list = document.getElementById("maps-list");
-      data.maps.forEach((m) => {
-        const a = document.createElement("a");
-        a.href = `${m.slug}/`;
-        a.className = "list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center";
-        a.innerHTML = `
-          <div class="fw-bold text-success">${m.title}</div>
-          <span class="badge bg-success rounded-pill">Open &rarr;</span>
-        `;
-        list.appendChild(a);
-      });
-    });
+    (function () {
+      var listEl = document.getElementById('maps-catalog');
+      fetch('catalog.json')
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (items) {
+          listEl.innerHTML = '';
+          items.forEach(function (item) {
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            var slug = (item.id || item.path || '').replace(/^\/+|\/+$/g, '');
+            a.href = slug + '/';
+            a.textContent = item.title || slug;
+            li.appendChild(a);
+            listEl.appendChild(li);
+          });
+        })
+        .catch(function (err) {
+          listEl.innerHTML = '<li>Unable to load map catalog (' + err.message + ')</li>';
+        });
+    })();
   </script>
 </body>
 </html>
