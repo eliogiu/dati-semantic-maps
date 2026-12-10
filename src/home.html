@@ -8,81 +8,68 @@
   <link rel="icon" type="image/png" href="img/logo.png">
   <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    html, body {
+    a,
+    a:focus,
+    a:hover {
+      color: #00979c;
+    }
+    html,
+    body {
       height: 100%;
-      background-color: #eeeeee;
-      color: #333333;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: #eee;
+    }
+    body {
+      color: #333;
+      text-align: center;
+      font-weight: 300;
     }
     .site-wrapper {
       display: table;
       width: 100%;
       height: 100%;
-      min-height: 100%; box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5);
+      min-height: 100%;
+      -webkit-box-shadow: inset 0 0 100px rgba(0,0,0,.5);
+              box-shadow: inset 0 0 100px rgba(0,0,0,.5);
     }
     .site-wrapper-inner {
       display: table-cell;
       vertical-align: middle;
-      padding-top: 20px;
     }
     .cover-container {
-      max-width: 780px;
       margin-right: auto;
       margin-left: auto;
+    }
+    .inner {
       padding: 0 20px;
     }
     .masthead-brand {
       margin-top: 10px;
       margin-bottom: 10px;
-      text-align: left;
-      padding-left: 40px;
+      font-weight: 300;
     }
-    .masthead-brand a,
-    .masthead-brand a:hover,
-    .masthead-brand a:focus {
-      color: #00979c;
-      text-decoration: none;
-      font-weight: 400;
+    @media (min-width: 768px) {
+      .masthead-brand {
+        float: left;
+      }
+      .cover-container {
+        width: 100%;
+      }
     }
-    .inner.cover {
-      text-align: center;
+    @media (min-width: 992px) {
+      .cover-container {
+        width: 700px;
+      }
     }
-    .logo-banner {
-      max-width: 100%;
-      height: auto;
-      margin-bottom: 15px;
+    .cover {
+      padding: 0 20px;
     }
-    .lead {
-      font-size: 20px;
-      line-height: 1.45;
-      margin-bottom: 22px;
+    .cover .lead {
+      font-weight: 300;
     }
-    .lead a,
-    .lead a:hover {
-      color: #00979c;
-      text-decoration: none;
-    }
-    .map-list {
+    .cover ul {
+      padding-left: 0;
       list-style: none;
-      padding: 0;
-      margin: 0 auto 14px auto;
-      text-align: center;
-    }
-    .map-list li {
-      margin-bottom: 14px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    .map-list a,
-    .map-list a:hover,
-    .map-list a:focus {
-      color: #00979c;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-    .map-list a:hover {
-      text-decoration: underline;
+      margin-bottom: 10px;
     }
   </style>
 </head>
@@ -97,23 +84,17 @@
           </div>
         </div>
 
-        <div class="inner cover" style="margin-top: 30px;">
-          <img class="logo-banner" src="img/grlc_logo_01.png" alt="ISPRA - SNPA">
-          <p class="lead">
-            <b>ISPRA WHOW-MAPS</b> gives all your
-            <a href="https://www.w3.org/DesignIssues/LinkedData.html" target="_blank" rel="noopener">Linked Data</a>
-            accessible via Web Maps Service.
-          </p>
+        <div class="inner cover" style="margin-top: 30px">
+          <img src="img/grlc_logo_01.png" alt="ISPRA - SNPA">
+          <p class="lead"> <b>ISPRA WHOW-MAPS</b> gives all your <a href="https://www.w3.org/DesignIssues/LinkedData.html" target="_blank" rel="noopener">Linked Data</a> accessible via Web Maps Service.</p>
         </div>
 
         <div class="inner cover">
           <p class="lead"><b>Here you can find some examples:</b></p>
         </div>
 
-        <div class="inner cover">
-          <ul id="maps-catalog" class="map-list">
-            <li>Loading maps...</li>
-          </ul>
+        <div id="maps-catalog">
+          <div class="inner cover"><ul><li>Loading maps...</li></ul></div>
         </div>
 
       </div>
@@ -132,17 +113,22 @@
           var items = Array.isArray(data) ? data : (data.maps || []);
           listEl.innerHTML = '';
           items.forEach(function (item) {
-            var li = document.createElement('li');
+            var div = document.createElement('div');
+            div.className = 'inner cover';
+            var ul = document.createElement('ul');
+            var b = document.createElement('b');
             var a = document.createElement('a');
             var slug = (item.slug || item.id || item.path || '').replace(/^\/+|\/+$/g, '');
             a.href = slug + '/';
             a.textContent = item.title || slug;
-            li.appendChild(a);
-            listEl.appendChild(li);
+            b.appendChild(a);
+            ul.appendChild(b);
+            div.appendChild(ul);
+            listEl.appendChild(div);
           });
         })
         .catch(function (err) {
-          listEl.innerHTML = '<li>Unable to load map catalog (' + err.message + ')</li>';
+          listEl.innerHTML = '<div class="inner cover"><ul><li>Unable to load map catalog (' + err.message + ')</li></ul></div>';
         });
     })();
   </script>
