@@ -128,12 +128,13 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
-        .then(function (items) {
+        .then(function (data) {
+          var items = Array.isArray(data) ? data : (data.maps || []);
           listEl.innerHTML = '';
           items.forEach(function (item) {
             var li = document.createElement('li');
             var a = document.createElement('a');
-            var slug = (item.id || item.path || '').replace(/^\/+|\/+$/g, '');
+            var slug = (item.slug || item.id || item.path || '').replace(/^\/+|\/+$/g, '');
             a.href = slug + '/';
             a.textContent = item.title || slug;
             li.appendChild(a);
