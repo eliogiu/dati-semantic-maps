@@ -76,6 +76,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     persistency: { prefix: false, results: { key: false } }
   });
 
+  yasr.selectPlugin("geo");
+
   const overlay = document.getElementById("overlay");
   const yasrEl = document.getElementById("yasr");
 

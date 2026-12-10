@@ -6,30 +6,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ISPRA - WHOW-MAPS</title>
   <link rel="icon" type="image/png" href="img/logo.png">
-  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    a,
-    a:focus,
-    a:hover {
-      color: #00979c;
+    * {
+      box-sizing: border-box;
     }
     html,
     body {
       height: 100%;
-      background-color: #eee;
+      margin: 0;
+      background-color: #eeeeee;
     }
     body {
-      color: #333;
+      color: #333333;
       text-align: center;
-      font-weight: 300;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.42857143;
+    }
+    a,
+    a:focus,
+    a:hover {
+      color: #00979c;
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus {
+      text-decoration: underline;
+    }
+    b, strong {
+      font-weight: 700;
+    }
+    img {
+      vertical-align: middle;
+      border: 0;
     }
     .site-wrapper {
       display: table;
       width: 100%;
       height: 100%;
       min-height: 100%;
-      -webkit-box-shadow: inset 0 0 100px rgba(0,0,0,.5);
-              box-shadow: inset 0 0 100px rgba(0,0,0,.5);
+      box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5);
     }
     .site-wrapper-inner {
       display: table-cell;
@@ -39,20 +55,12 @@
       margin-right: auto;
       margin-left: auto;
     }
-    .inner {
-      padding: 0 20px;
-    }
-    .masthead-brand {
-      margin-top: 10px;
-      margin-bottom: 10px;
-      font-weight: 300;
-    }
     @media (min-width: 768px) {
-      .masthead-brand {
-        float: left;
-      }
       .cover-container {
         width: 100%;
+      }
+      .masthead-brand {
+        float: left;
       }
     }
     @media (min-width: 992px) {
@@ -60,16 +68,39 @@
         width: 700px;
       }
     }
+    .inner {
+      padding: 30px;
+    }
     .cover {
       padding: 0 20px;
     }
-    .cover .lead {
+    .masthead-brand {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-family: inherit;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.1;
+      color: inherit;
+    }
+    .masthead-brand a:hover {
+      text-decoration: none;
+    }
+    .lead {
+      margin-top: 10px;
+      margin-bottom: 20px;
+      font-size: 21px;
       font-weight: 300;
+      line-height: 1.4;
     }
     .cover ul {
+      margin-top: 0;
+      margin-bottom: 10px;
       padding-left: 0;
       list-style: none;
-      margin-bottom: 10px;
+    }
+    .cover ul a {
+      text-transform: uppercase;
     }
   </style>
 </head>
