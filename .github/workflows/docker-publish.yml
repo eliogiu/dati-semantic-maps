@@ -5,6 +5,10 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  schedule:
+    # Ogni lunedì alle 02:00 UTC (03:00 CET) per patch di sicurezza Alpine e Nginx
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
