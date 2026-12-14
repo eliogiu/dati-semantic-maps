@@ -6,8 +6,8 @@ on:
   pull_request:
     branches: ["main"]
   schedule:
-    # Ogni lunedì alle 02:00 UTC (03:00 CET) per patch di sicurezza Alpine e Nginx
-    - cron: '0 2 * * 1'
+    # Ogni lunedì alle 00:23 UTC (01:23 CET) per patch di sicurezza Alpine e Nginx
+    - cron: '23 0 * * 1'
   workflow_dispatch:
 
 env:
@@ -38,6 +38,7 @@ jobs:
         with:
           context: .
           push: ${{ github.event_name != 'pull_request' }}
+          no-cache: ${{ github.event_name == 'schedule' }}
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
 
   dependabot-auto-merge:
